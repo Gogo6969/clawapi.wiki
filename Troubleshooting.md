@@ -1,0 +1,74 @@
+# Troubleshooting
+
+## "ClawAPI can't be opened" after install
+
+This shouldn't happen with v1.5.0+ (signed and notarized). If it does:
+
+```bash
+xattr -cr /Applications/ClawAPI.app
+```
+
+## Model didn't change in OpenClaw
+
+- Make sure you started a **new session** — type `/new` in the chat
+- Check the **Sync tab** to verify the correct model is active
+- Existing sessions always keep their original model
+- Try clicking **Gateway Reload** in the Sync tab
+
+## Keychain keeps asking for password
+
+When macOS shows the Keychain password dialog, click **Always Allow** (not just "Allow"). This grants ClawAPI permanent access to the key and prevents future prompts.
+
+## Touch ID not prompting
+
+- Touch ID caches authentication for ~5 minutes. Wait and try again.
+- On Macs without Touch ID, you'll get a password prompt instead — this is normal.
+
+## OpenClaw shows "Not Installed"
+
+ClawAPI looks for `~/.openclaw/openclaw.json`. Make sure:
+- OpenClaw is installed
+- OpenClaw has been run at least once to create its config directory
+
+## SSH connection fails
+
+- Verify your SSH key path is correct
+- Make sure the SSH key has no passphrase (or use `ssh-add` first)
+- Check that the remote user has read/write access to the OpenClaw directory
+- Use the **Test Connection** button in Settings to diagnose
+
+## Provider shows "No secret"
+
+The API key wasn't saved to the Keychain. Edit the provider and re-enter your key. Make sure you approve the Touch ID / password prompt.
+
+## Sync failed (red banner)
+
+A red error banner in the Providers tab means ClawAPI couldn't write to OpenClaw's config. Common causes:
+
+- The `~/.openclaw/` directory doesn't exist
+- File permissions prevent writing
+- The config file is locked or corrupted
+
+To recover from a corrupt config:
+
+```bash
+cp ~/.openclaw/openclaw.json.bak ~/.openclaw/openclaw.json
+```
+
+## Gateway Reload failed
+
+The Gateway Reload button in the Sync tab sends a SIGHUP signal to the OpenClaw gateway process. If it fails:
+
+- Make sure OpenClaw is actually running
+- Check if the gateway process is active: `pgrep -f openclaw-gateway`
+- Try restarting OpenClaw manually
+
+## App won't launch after update
+
+If ClawAPI crashes or won't open after an update:
+
+1. Check Console.app for crash logs
+2. Try removing preferences: `defaults delete com.clawapi.app`
+3. Re-download from the [Releases page](https://github.com/Gogo6969/clawapi/releases)
+
+Your API keys and provider configurations are stored separately and won't be affected.
