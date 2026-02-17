@@ -1,8 +1,8 @@
 # Supported Providers
 
-ClawAPI supports all providers in OpenClaw's model catalog.
+ClawAPI supports all providers in OpenClaw's model catalog — 14 cloud providers and 2 local providers.
 
-## Provider List
+## Cloud Providers
 
 | Provider | Key Format | Example Models |
 |----------|-----------|----------------|
@@ -20,8 +20,19 @@ ClawAPI supports all providers in OpenClaw's model catalog.
 | **OpenCode Zen** | — | Zen models |
 | **Vercel AI** | — | Vercel-hosted models |
 | **HuggingFace** | `hf_...` | Open-source models |
-| **Ollama** | *No key needed* | Local models (Llama, Mistral, etc.) |
-| **Custom** | *Any* | Add your own provider |
+
+## Local Providers (No API Key Required)
+
+| Provider | API Endpoint | Example Models |
+|----------|-------------|----------------|
+| **Ollama** | `localhost:11434` | Llama, Mistral, Gemma, Phi, etc. |
+| **LM Studio** | `localhost:1234` | Any GGUF model loaded in LM Studio |
+
+Local providers run AI models on your own hardware — completely private, no cloud, no API key needed. ClawAPI auto-discovers loaded models from each provider's local API.
+
+## Custom Providers
+
+| **Custom** | *Any format* | Add your own provider |
 
 ## Adding a Custom Provider
 
