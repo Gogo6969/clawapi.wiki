@@ -6,6 +6,14 @@ Supports OpenAI, Anthropic, Google, xAI, Groq, Mistral, Ollama, and 15+ more pro
 
 ---
 
+## Demo
+
+[![ClawAPI Demo](https://img.youtube.com/vi/py5JlKiTWLo/maxresdefault.jpg)](https://youtu.be/py5JlKiTWLo?si=oa-VG6WXVYfqIGyR)
+
+▶️ **[Watch the full demo on YouTube](https://youtu.be/py5JlKiTWLo?si=oa-VG6WXVYfqIGyR)**
+
+---
+
 ## Quick Links
 
 - [[Installation]]
