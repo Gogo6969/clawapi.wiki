@@ -41,6 +41,18 @@ ClawAPI looks for `~/.openclaw/openclaw.json`. Make sure:
 
 The API key wasn't saved to the Keychain. Edit the provider and re-enter your key. Make sure you approve the Touch ID / password prompt.
 
+## Health dot stays gray after Check All
+
+If a provider's dot stays gray after clicking Check All:
+
+- **Keychain prompt denied** — macOS may have shown a Keychain access dialog that was denied or timed out. Restart ClawAPI and try again, making sure to click **Always Allow** on the Keychain dialog.
+- **Key not stored** — The provider shows "No secret" instead of `···xxxx`. Re-add your API key.
+- **OAuth provider** — OAuth providers show a **blue** dot (not green) because ClawAPI can only verify the profile exists, not whether credits remain.
+
+## Health dot is red — "Invalid API key"
+
+The API key stored in your Keychain was rejected by the provider (HTTP 401/403). This means the key has been revoked, expired, or was entered incorrectly. Check the last 4 characters shown (e.g., `···a1b2`) to verify it matches your expected key, then re-enter a valid key if needed.
+
 ## Sync failed (red banner)
 
 A red error banner in the Providers tab means ClawAPI couldn't write to OpenClaw's config. Common causes:

@@ -2,7 +2,7 @@
 
 **ClawAPI** is a native macOS app that lets you switch AI models and securely manage API keys for [OpenClaw](https://openclaw.app).
 
-Supports OpenAI, Anthropic, Google, xAI, Groq, Mistral, Ollama, and 15+ more providers. All keys stored in the macOS Keychain — never on disk.
+Supports OpenAI, Anthropic, Google, xAI, Groq, Mistral, Ollama, and 25+ more providers. All keys stored in the macOS Keychain — never on disk.
 
 ---
 
