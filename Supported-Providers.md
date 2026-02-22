@@ -1,6 +1,6 @@
 # Supported Providers
 
-ClawAPI supports all providers in OpenClaw's model catalog — 14 cloud providers and 2 local providers.
+ClawAPI supports all providers in OpenClaw's model catalog — 22 cloud providers, 1 OAuth provider, and 3 local providers.
 
 ## Cloud Providers
 
@@ -20,6 +20,14 @@ ClawAPI supports all providers in OpenClaw's model catalog — 14 cloud provider
 | **OpenCode Zen** | — | Zen models |
 | **Vercel AI** | — | Vercel-hosted models |
 | **HuggingFace** | `hf_...` | Open-source models |
+| **Together AI** | — | Kimi K2.5, Llama, Qwen, etc. |
+| **Venice AI** | — | Privacy-focused AI |
+| **Qwen (Alibaba)** | — | Qwen coding models |
+| **Volcengine (Doubao)** | — | ByteDance's Doubao models |
+| **BytePlus** | — | ByteDance international |
+| **Qianfan (Baidu)** | — | DeepSeek, ERNIE models |
+| **Xiaomi (MiMo)** | — | MiMo coding models |
+| **LiteLLM** | — | Self-hosted proxy (localhost:4000) |
 
 ## OAuth Providers (No API Key Required)
 
@@ -37,8 +45,20 @@ OpenAI Codex uses your **ChatGPT Plus subscription** ($20/mo) instead of per-tok
 |----------|-------------|----------------|
 | **Ollama** | `localhost:11434` | Llama, Mistral, Gemma, Phi, etc. |
 | **LM Studio** | `localhost:1234` | Any GGUF model loaded in LM Studio |
+| **LiteLLM** | `localhost:4000` | Any model configured in LiteLLM proxy |
 
 Local providers run AI models on your own hardware — completely private, no cloud, no API key needed. ClawAPI auto-discovers loaded models from each provider's local API.
+
+## Provider Health Checks
+
+ClawAPI monitors the health of your providers:
+
+- **Green dot** — Provider responded successfully during real usage
+- **Yellow dot** — Provider is unreachable (network error, timeout)
+- **Red dot** — API key is invalid, expired, or quota is exhausted
+- **No dot** — Not yet checked (no usage data)
+
+Health is tracked **passively** from real proxy traffic — no extra API calls, no token cost. You can also click **Check All** in the Providers tab to manually verify all keys using free GET /models endpoints (zero tokens consumed).
 
 ## Custom Providers
 

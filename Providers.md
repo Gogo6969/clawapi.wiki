@@ -6,7 +6,7 @@ The Providers tab is the main screen. It shows all your connected providers as a
 
 Click the `+` button in the toolbar to open the Add Provider wizard:
 
-1. **Pick a Service** — Search or scroll through 15+ providers. Select one, or choose "Custom" for unlisted providers.
+1. **Pick a Service** — Search or scroll through 25+ providers. Select one, or choose "Custom" for unlisted providers.
 2. **Enter Your Key** — Paste your API key. The placeholder text shows the expected format (e.g., `sk-...` for OpenAI). Toggle visibility with the eye icon.
 3. **Authenticate** — Touch ID (or password on Macs without Touch ID) to authorize the Keychain save.
 4. **Advanced Settings** (optional):
@@ -60,6 +60,21 @@ Right-click and select **Delete Provider**, or use the `...` menu. You'll need t
 - The provider from your list
 - The API key from the Keychain
 - The synced key from OpenClaw's auth-profiles
+
+## Health Status Dots
+
+Each provider shows a colored dot next to its name indicating API key health:
+
+- **Green** — Working. The key was accepted during real usage.
+- **Yellow** — Unreachable. The provider had a network error or timeout.
+- **Red** — Dead. The key is invalid (401/403), payment required (402), or quota exhausted (429).
+- **No dot** — Unknown. No usage data yet.
+
+Health is derived **passively** from real proxy traffic — ClawAPI observes the HTTP status codes that come back when OpenClaw uses your providers. No extra API calls are made, so there is zero token cost.
+
+### Manual Check
+
+Click **Check All** in the search bar to verify all enabled providers. This uses free GET /models endpoints (no tokens consumed) to test if each API key is still valid.
 
 ## Sync Error Banner
 
