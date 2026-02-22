@@ -21,6 +21,16 @@ ClawAPI supports all providers in OpenClaw's model catalog — 14 cloud provider
 | **Vercel AI** | — | Vercel-hosted models |
 | **HuggingFace** | `hf_...` | Open-source models |
 
+## OAuth Providers (No API Key Required)
+
+| Provider | Auth Method | Example Models |
+|----------|-----------|----------------|
+| **OpenAI Codex** | OAuth (ChatGPT Plus) | GPT-5.3 Codex |
+
+OpenAI Codex uses your **ChatGPT Plus subscription** ($20/mo) instead of per-token API billing — the cheapest way to code with AI. Set it up via the Add Provider wizard; a Terminal window handles the OAuth sign-in.
+
+**Note:** OAuth covers chat and coding completions only. For vision, image analysis, and embeddings, OpenClaw falls back to the next provider in your priority list. Make sure you have a funded API key provider (like Anthropic) as a fallback.
+
 ## Local Providers (No API Key Required)
 
 | Provider | API Endpoint | Example Models |

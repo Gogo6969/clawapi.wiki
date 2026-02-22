@@ -17,14 +17,24 @@ Click the `+` button in the toolbar to open the Add Provider wizard:
    - **Task Tags** — Tag this provider for specific tasks (research, coding, chat, etc.)
 5. **Done** — A success screen confirms your key is stored. The provider is automatically enabled and synced.
 
-## Provider Priority
+## Provider Priority & Fallback Chain
 
-The order of providers in the list determines priority:
+The order of providers in the list determines the **fallback chain**:
 
 - **#1** is the **primary** provider — its model becomes OpenClaw's default
-- **#2, #3, etc.** become **fallbacks** — used if the primary is unavailable
+- **#2, #3, etc.** become **fallbacks** — used if the primary can't handle a request (quota exceeded, feature not supported, etc.)
 
 To reorder, **drag and drop** a provider row to a new position.
+
+**Why this matters:** Some features like **vision/image analysis** and **embeddings** aren't supported by every provider. For example, OpenAI Codex (OAuth) covers chat/coding but not vision. If Codex is #1, put a vision-capable provider with API credits (like Anthropic) at #2 so OpenClaw can fall back to it for image analysis.
+
+## OAuth Providers (e.g. OpenAI Codex)
+
+Some providers use **OAuth** instead of API keys. Click `+` and select an OAuth provider (e.g. OpenAI Codex). A Terminal window opens to guide you through the sign-in.
+
+OAuth providers appear in your Providers list just like API key providers — you can reorder, enable/disable, and select sub-models. The key difference: OAuth tokens are managed by OpenClaw, not the macOS Keychain.
+
+**Limitations:** OAuth typically covers chat and coding completions only. Vision, image analysis, and embeddings may require a separate API key provider as a fallback.
 
 ## Enabling and Disabling
 

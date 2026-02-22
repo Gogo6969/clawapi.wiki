@@ -63,6 +63,26 @@ The Gateway Reload button in the Sync tab sends a SIGHUP signal to the OpenClaw 
 - Check if the gateway process is active: `pgrep -f openclaw-gateway`
 - Try restarting OpenClaw manually
 
+## Vision/image analysis not working
+
+If OpenClaw says it can't analyze images (quota/billing limit), the issue is usually your fallback chain:
+
+- **OpenAI Codex (OAuth)** covers chat/coding but **not** vision or embeddings
+- **OpenAI API key** without credits will return 429 errors for vision calls
+
+**Fix:** In ClawAPI's Providers tab, drag a provider with API credits and vision support (like **Anthropic**) to position **#2**. This ensures OpenClaw falls back to it for image analysis.
+
+## Memory search / embeddings failing
+
+If memory search returns errors, the embedding model may be hitting quota limits:
+
+- **Default:** OpenClaw uses OpenAI's `text-embedding-3-small` which requires a funded API key
+- **Fix:** Switch to local embeddings in `~/.openclaw/openclaw.json`:
+  ```json
+  { "agents": { "defaults": { "memorySearch": { "provider": "local" } } } }
+  ```
+  Then run: `openclaw gateway restart && openclaw memory index --force`
+
 ## App won't launch after update
 
 If ClawAPI crashes or won't open after an update:

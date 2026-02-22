@@ -34,6 +34,17 @@ Go to the **Sync** tab to see exactly which model OpenClaw is using. This reads 
 
 > **Tip:** AI models sometimes claim to be a different model than they actually are. Always trust the Sync tab over what the model says about itself.
 
+## Fallback Chain for Vision & Embeddings
+
+The provider priority order is also the **fallback chain**. When the primary model can't handle a request (e.g., vision/image analysis, embeddings), OpenClaw tries the next provider in the list.
+
+This is especially important with **OAuth providers** like OpenAI Codex. OAuth covers chat/coding but not API-only features like vision or embeddings. Make sure a funded API key provider (like Anthropic) is high in your fallback chain — ideally at #2.
+
+**Example setup:**
+1. OpenAI Codex (OAuth) — cheapest for coding ($20/mo ChatGPT Plus)
+2. Anthropic — handles vision, image analysis, and other API features
+3. Other providers as additional fallbacks
+
 ## Tips
 
 1. **Switch models** using the dropdown in the Providers tab
@@ -41,3 +52,4 @@ Go to the **Sync** tab to see exactly which model OpenClaw is using. This reads 
 3. **Start a new session** after switching: type `/new` in the OpenClaw chat
 4. **Verify the active model** in the Sync tab
 5. **Existing sessions keep their model** — switching only affects new sessions
+6. **Vision/image analysis failing?** Move a vision-capable provider (Anthropic, OpenAI with API credits) higher in the fallback chain
