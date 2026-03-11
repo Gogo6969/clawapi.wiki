@@ -19,6 +19,7 @@ Supports OpenAI, Anthropic, Google, xAI, Groq, Mistral, Ollama, and 25+ more pro
 - [[Installation]]
 - [[Getting Started]]
 - [[Providers]]
+- [[Agents]]
 - [[Model Switching]]
 - [[Sync Tab]]
 - [[Activity & Logs]]
@@ -28,6 +29,8 @@ Supports OpenAI, Anthropic, Google, xAI, Groq, Mistral, Ollama, and 25+ more pro
 - [[Ollama (Local Models)]]
 - [[Troubleshooting]]
 - [[Supported Providers]]
+- [[Features]]
+- [[Changelog]]
 - [[Building from Source]]
 
 ---
